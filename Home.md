@@ -46,7 +46,7 @@ For a complete list of known issues and solutions, please refer to the [Known-Is
 - **KARI: Korean PathFinder Lunar Orbiter (KPLO)**: Operates a DTN-payload (DTNPL)
 - **Morehead State University 21-m Antenna**: operates a ground DTN node using ION
 - **ION Core**: a streamlined packaging of the core DTN features of ION without the experimental features. Customizable for mission infusion. https://github.com/nasa-jpl/ion-core
-- **F Prime Open Source Flight Software**: ION BPv7 has been integrated with F Prime and will be available to the public (expected Fall 2023). https://github.com/nasa/fprime
+- **F Prime Open Source Flight Software**: ION BPv7 has been integrated with F Prime. A prototype is now available to the public at https://github.com/fprime-community/fprime-dtn.
 
 ## 📚 Important Papers on ION and DTN
 
