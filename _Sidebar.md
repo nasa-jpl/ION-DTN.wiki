@@ -4,6 +4,7 @@
   - [[ION Quick Start Guide]]
   - [[Basic Configuration File Tutorial & Examples]]
   - [[ION Config File Templates]]
+  - [[Configure Multiple Network Interfaces]]
   - [[List of Papers]]
   - [[Contributing Code to ION]]
 
