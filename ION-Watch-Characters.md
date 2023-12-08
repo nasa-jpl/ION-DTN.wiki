@@ -1,12 +1,18 @@
-# ION 4.1.3 BPv7
+# ION Watch Characters
 
-- [ION 4.1.3 BPv7](#ion-413-bpv7)
+ION Version: 4.1.3
+
+Bundle Protocol Version:7
+
+- [ION Watch Characters](#ion-watch-characters)
   - [Enhanced Watch Characters (ION 4.1.3 or later)](#enhanced-watch-characters-ion-413-or-later)
   - [Logging and Processing of Watch Characters](#logging-and-processing-of-watch-characters)
   - [Bundle Protocol Watch Character](#bundle-protocol-watch-character)
   - [LTP Watch Characters](#ltp-watch-characters)
   - [BIBECT Watch Characters](#bibect-watch-characters)
   - [BSSP Watch Characters](#bssp-watch-characters)
+
+----
 
 Watch characters, when activated, provide immediate feedback on ION operations by printing various characters standard output (terminal). By examing the watch characters, and the order in which they appear, operators can quickly confirm proper operation or detect configuration or run-time errors.
 
@@ -38,15 +44,20 @@ Besides real-time monitoring of the watch characters on standard out, ION can re
 
 To activate customized processing, there are two steps:
 
-1. Create a C code `gdswatcher.c` that defines a functions to process watch characters, say `static void processWatchChar(char* )`.
-2. Pass that function to ION to handle watch character this way:
+1. Create a C code `gdswatcher.c` that defines a functions to process watch characters, and pass that function to ION to handle watch character:
+
 ```c
+static void processWatchChar(char* token)
+{
+    //your code goes here
+} 
+
 static void ionRedirectWatchCharacters()
 { 
     setWatcher(processWatchChar);
 }
 ```
-3. Use the following compiler flag:
+2. Then use the following compiler flag to build ION:
 ```bash
 ./configure CFLAGS="-DGDSWATCHER -I/<path to the folder holding the gdswatcher.c file>"
 ```
