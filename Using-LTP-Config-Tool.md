@@ -6,7 +6,7 @@ Leigh Torgerson
 
 Jet Propulsion Laboratory, California Institute of Technology
 
-### Version 4.1.3
+**Version 4.1.3**
 
 ## **Introduction**
 
@@ -80,7 +80,7 @@ In many cases, the best values for these configuration parameters will
 not be obvious to the DTN network administrator. To simplify this task,
 an LTP Configuration Worksheet has been developed.
 
-# **Worksheet overview**
+## **Worksheet overview**
 
 The LTP configuration worksheet is designed to aid in the configuration
 of a single span -- that is, the worksheet
@@ -134,7 +134,7 @@ The `size` - estimated size of an LTP report segment in bytes - may vary
 slightly depending on the sizes of the session numbers in use. 25 bytes
 is a reasonable estimate.
 
-## **Basic input parameters**
+### **Basic input parameters**
 
 Values for the following parameters must be provided by the network
 administrator in order for the worksheet to guide the configuration.
@@ -152,21 +152,19 @@ Values must be provided for both engine "X" and engine "Y".
    (nominally bundles) sent from this engine over this span.
 5. `Link service overhead`. The expected number of bytes of link service
    protocol header information per LTP segment.
-6. `Aggregation size limit` - this is the service data unit aggregation 
+6. `Aggregation size limit` - this is the service data unit aggregation
    size limit for LTP. Note that a suggested
    value for this parameter is automatically computed as described
    below, based on available return channel capacity.
 7. The `scheduled transmission rate` (in bytes per second) at which this
    engine will transmit data over this span when the two engines are in
    contact.
-8. `Maximum percentage of channel capacity that may be consumed by LTP
-   report segments`. A warning will be displayed if other configuration
-   parameters cause this limit to be breached. There are no actual 
+8. `Maximum percentage of channel capacity that may be consumed by LTP report segments`. A warning will be displayed if other configuration
+   parameters cause this limit to be breached. There are no actual
    mechanism to enforce this limit in ION. This only set in order to
    check the estimated report traffic for the current configuration.
-   It is provided as an aid to LTP link designer. 
-9.  An `estimate of the percentage of all data sent over this span that
-   will be red data`, i.e., will be subject to positive and negative
+   It is provided as an aid to LTP link designer.
+9. An `estimate of the percentage of all data sent over this span that will be red data`, i.e., will be subject to positive and negative
    LTP acknowledgment.
 10. `Aggregation time limit`. The minimum value is 1 second. Increasing
     this limit can marginally reduce the number of blocks transmitted,
@@ -218,11 +216,10 @@ preferences. (b) the first-order computed parameters, and (c) the
 computed values of figures of merit that result from tentative parameter
 value selections, as noted.
 
--  `#6 Aggregation size limit` (revisited). Reducing this parameter
-   tends to increase the number of blocks transmitted, increasing total
-   protocol overhead. The suggested value for this parameter is
-   computed as follows:
-
+- `#6 Aggregation size limit` (revisited). Reducing this parameter
+  tends to increase the number of blocks transmitted, increasing total
+  protocol overhead. The suggested value for this parameter is
+  computed as follows:
 - The maximum number of bytes of LTP report content that the remote
   engine may transmit per second is given by the product of the remote
   engine's transmission data rate and the maximum percentage of the
@@ -262,13 +259,13 @@ value selections, as noted.
     aggregation size limit and the product of red data transmission
     rate and aggregation time limit.
 16. `Estimated blocks transmitted per second` are computed as `Estimated red data xmit rate (bytes/sec)` (parameter 13) divided by `Est. mean export block size` (parameter 15).
-17. `Est. Report bytes/sec sent` by the remote engine in response to these transmitted blocks is computed as the product of `Est. blocks transmitted per second` (parameter 16) and `Size (mean) of LTP acknowledgment (bytes)` (a global parameter). When mean service data unit size is less than the aggregation size limit and the red data transmission rate is high enough to prevent the aggregation time limit from ever being reached, this value will be about the same as the maximum number of bytes of LTP report content that the remote engine may transmit per second as computed above. 
-    
+17. `Est. Report bytes/sec sent` by the remote engine in response to these transmitted blocks is computed as the product of `Est. blocks transmitted per second` (parameter 16) and `Size (mean) of LTP acknowledgment (bytes)` (a global parameter). When mean service data unit size is less than the aggregation size limit and the red data transmission rate is high enough to prevent the aggregation time limit from ever being reached, this value will be about the same as the maximum number of bytes of LTP report content that the remote engine may transmit per second as computed above.
+
     *Note: increasing the aggregation size limit reduces the block transmission rate at the local engine, reducing the rate of transmission of acknowledgment data at the remote engine; this can be a significant consideration on highly asymmetrical links.*
 18. `Est. segments per block` is computed as `Est. mean export block size` (parameter 15) divided by `LTP segment size (bytes)` (parameter 11).
 19. `Est. LTP delivery efficiency` on the span is calculated by dividing `Est. blocks delivered per second` by `Est blocks transmitted per second`. Reducing the aggregation size limit indirectly improves delivery efficiency by reducing block size, thus reducing the percentage of transmitted blocks that will be affected by the loss of a given number of frames.
-    * `#12 Maximum number of export sessions (revisited)`. Increasing the maximum number of export sessions will tend to improve link bandwidth utilization but will increase the amount of storage space needed for span state retention. The suggested value for this parameter is computed as the `maximum export data in transit (bytes)` (Parameter 14) divided by `Est. mean export block size` (parameter 15) as determined above. Configuring the span for a maximum export session count that is less than this limit will make it impossible to fully utilize the link even if all blocks are of estimated mean size.
 
+    * `#12 Maximum number of export sessions (revisited)`. Increasing the maximum number of export sessions will tend to improve link bandwidth utilization but will increase the amount of storage space needed for span state retention. The suggested value for this parameter is computed as the `maximum export data in transit (bytes)` (Parameter 14) divided by `Est. mean export block size` (parameter 15) as determined above. Configuring the span for a maximum export session count that is less than this limit will make it impossible to fully utilize the link even if all blocks are of estimated mean size.
 20. `Nominal export SDU's in transit` is computed by dividing
     `Nominal export data in transit (bytes)` by the `Size (mean) of service data units (bytes)` (parameter 4).
 21. `Expected link utilization` is then computed by dividing `Nominal export data in transit (bytes)` by `Maximum export data in transit (bytes)` (parameter 14). ***Note*** that a low value of expected link utilization indicates that a high percentage of the span's transmission capacity is not being used. Utilization can be improved by increasing estimated mean export block size (e.g., by increasing aggregation size limit) or by increasing the maximum number of export sessions.
@@ -276,7 +273,7 @@ value selections, as noted.
     for `Aggregation time limit (sec)` (parameter 10) as this time
     limit is never exceeded.
 
-## **LTP initialization parameters**
+### **LTP initialization parameters**
 
 Finally, the remaining LTP initialization parameter can be computed when
 all span configuration decisions have been made.
@@ -288,7 +285,7 @@ all span configuration decisions have been made.
 California Institute of Technology, under a contract with the National
 Aeronautics and Space Administration.*
 
-# **Updated Features - May 2021**
+## **Updated Features - May 2021**
 
 This section describes the following features added to the configuration
 tool as of May 2021:
@@ -302,7 +299,7 @@ tool as of May 2021:
 3. A simple model to estimate the minimum required heapWord size for a
    one-hop LTP link.
 
-## **Link worksheet**
+### **Link worksheet**
 
 The recommended workflow for using the LTP configuration tool is to
 first establish the space link configuration using the *link* worksheet
@@ -344,7 +341,7 @@ cells:
   make sure that laboratory testing provides a statistically
   equivalent impact on LTP.
 
-## **Updates to existing LTP calculation**
+### **Enhancements**
 
 In the *main* worksheet described in Section 3, we made the following
 enhancements:
@@ -379,7 +376,7 @@ enhancements:
   worksheet. The green icon indicates that estimated report bandwidth
   is feasible based on current configuration.
 
-## **HeapWord Size estimate**
+### **HeapWord Size estimate**
 
 A simple HeapWord size estimate calculation is added to the *main*
 worksheet, based on the following assumptions:
@@ -400,7 +397,7 @@ worksheet, based on the following assumptions:
    increase the heap space allocation to hold the user's source data.
 5. Aggregated LTP blocks are size-limited (not time-limited).
 
-User Input:
+#### User Input:
 
 - Item 24: `Longest Expected Period to Buffer Data Period (sec)` --
   this is the expected longest period of time one expects ION will
@@ -413,7 +410,7 @@ User Input:
 - Item 26: `Additional Margin` -- adds more margin to the model per
   user's discretion
 
-Model Output:
+#### Model Output:
 
 - Item 27: `Recommended heapWords value (with 40% for ZCO)` -- this
   is the suggested `heapWords` value for `ionconfig`.
@@ -448,7 +445,6 @@ the heap space required for BP/LTP operation in ION:
   - *Base* is the default usage at initial boot, before any bundles
     were generated. In our experiment, it is approximately 48
     Kilobyte.
-
 - Let M equal the number of bundles that fits within TWLT-bandwidth
   product, and
 - Assume that the max_export_session \> M so efficiency can be
@@ -475,11 +471,10 @@ the heap space required for BP/LTP operation in ION:
   data is only 40% of the total heap space (determined by heapWords in
   .ionconfig file)
 
-## Acknowledgements ##
+## Acknowledgements
 
 Nik Ansell co-authored/contributed to the 2016 version of this document,
 which has been updated and revised in 2021.
 
 © 2016 California Institute of Technology. Government sponsorship
 acknowledged.
-
