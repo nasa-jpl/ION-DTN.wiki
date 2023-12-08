@@ -7,7 +7,7 @@
   - [[Configure Multiple Network Interfaces]]
   - [[List of Papers]]
   - [[Contributing Code to ION]]
-  - [[ION Watch Character]]
+  - [[ION Watch Characters]]
 
 ### DTN Tutorials (Cloud Based)
 
