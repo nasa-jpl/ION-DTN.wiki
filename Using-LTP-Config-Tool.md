@@ -1,14 +1,35 @@
 # A Guide to Configuring LTP in ION
 
-Scott Burleigh,
-Jay Gao, and
-Leigh Torgerson
+*Scott Burleigh, Jay Gao, and Leigh Torgerson*
 
-Jet Propulsion Laboratory, California Institute of Technology
+*Jet Propulsion Laboratory, California Institute of Technology*
 
 **Version 4.1.3**
 
-## **Introduction**
+- [A Guide to Configuring LTP in ION](#a-guide-to-configuring-ltp-in-ion)
+  - [Introduction](#introduction)
+  - [Worksheet overview](#worksheet-overview)
+  - [Input Parameters](#input-parameters)
+    - [Global Parameters](#global-parameters)
+    - [Basic input Parameters](#basic-input-parameters)
+  - [Further Guidance](#further-guidance)
+    - [First-order Computed Parameters](#first-order-computed-parameters)
+    - [Configuration decision parameters](#configuration-decision-parameters)
+    - [LTP Initialization Parameters](#ltp-initialization-parameters)
+  - [Updated Features - May 2021](#updated-features---may-2021)
+    - [Link Worksheet](#link-worksheet)
+    - [Enhancements](#enhancements)
+    - [HeapWord Size Estimate](#heapword-size-estimate)
+      - [User Input:](#user-input)
+      - [Model Output:](#model-output)
+  - [Appendix](#appendix)
+    - [BP/LTP Memory Usage Analysis Summary](#bpltp-memory-usage-analysis-summary)
+  - [Acknowledgements](#acknowledgements)
+
+
+## Introduction
+
+ION open source comes with an Excel spreadsheet to help users configure the LTP protocol to optimize performance based on each user's unique use case.
 
 ION's implementation of LTP is challenging to configure: there are a lot
 of configuration parameters to set, because the design is intended to
@@ -80,7 +101,7 @@ In many cases, the best values for these configuration parameters will
 not be obvious to the DTN network administrator. To simplify this task,
 an LTP Configuration Worksheet has been developed.
 
-## **Worksheet overview**
+## Worksheet overview
 
 The LTP configuration worksheet is designed to aid in the configuration
 of a single span -- that is, the worksheet
@@ -108,19 +129,19 @@ figures of merit for network administrators:
   optimize the span configuration are identified by an adjacent green
   title cell with red italic text.
 
-***Note:** Configuration parameters that are described in detail in this
+**Note:** Configuration parameters that are described in detail in this
 document are numbered. To ease cross referencing between this document
 and the worksheet, the parameter numbers are placed next to the title
 cells in the worksheet.*
 
-## **Input Parameters**
+## Input Parameters
 
 This section provides guidance on the values that must be supplied by
 the network administrator. Global parameters affect calculated values
 and configuration file parameters for all spans involving the local LTP
 engine.
 
-### **Global parameters**
+### Global Parameters
 
 `Maximum bit error rate` is the maximum bit error rate that the LTP
 should provide for in computing the maximum number of transmission
@@ -134,7 +155,7 @@ The `size` - estimated size of an LTP report segment in bytes - may vary
 slightly depending on the sizes of the session numbers in use. 25 bytes
 is a reasonable estimate.
 
-### **Basic input parameters**
+### Basic input Parameters
 
 Values for the following parameters must be provided by the network
 administrator in order for the worksheet to guide the configuration.
@@ -188,27 +209,27 @@ Values must be provided for both engine "X" and engine "Y".
     automatically computed as described below, based on transmission
     rate and one-way light time.
 
-## **Further Guidance**
+## Further Guidance
 
 This section provides further information on the methods used to compute
 the `Calculated Cells` and also guidance for `Input Cell` values.
 
-### **First-order computed parameters**
+### First-order Computed Parameters
 
 The following parameters are automatically computed based on the values
 of the basic input parameters.
 
-13. **Estimated "red" data transmission rate (bytes/sec)** is simply the
+13. `Estimated "red" data transmission rate (bytes/sec)` is simply the
     scheduled transmission rate multiplied by the estimated "red" data
     percentage.
-14. **Maximum export data in transit (bytes)** is the product of the
+14. `Maximum export data in transit (bytes)` is the product of the
     estimated red data transmission rate and the round-trip light time
     (which is twice the one-way light time between the engines). This is
     the maximum amount of red data that cannot yet have been positively
     acknowledged by the remote engine and therefore must be retained in
     storage for possible retransmission.
 
-### **Configuration decision parameters**
+### Configuration decision parameters
 
 Values for the following parameters must be chosen by the network
 administrator on the basis of (a) known project requirements or
@@ -273,7 +294,7 @@ value selections, as noted.
     for `Aggregation time limit (sec)` (parameter 10) as this time
     limit is never exceeded.
 
-### **LTP initialization parameters**
+### LTP Initialization Parameters
 
 Finally, the remaining LTP initialization parameter can be computed when
 all span configuration decisions have been made.
@@ -285,7 +306,7 @@ all span configuration decisions have been made.
 California Institute of Technology, under a contract with the National
 Aeronautics and Space Administration.*
 
-## **Updated Features - May 2021**
+## Updated Features - May 2021
 
 This section describes the following features added to the configuration
 tool as of May 2021:
@@ -299,7 +320,7 @@ tool as of May 2021:
 3. A simple model to estimate the minimum required heapWord size for a
    one-hop LTP link.
 
-### **Link worksheet**
+### Link Worksheet
 
 The recommended workflow for using the LTP configuration tool is to
 first establish the space link configuration using the *link* worksheet
@@ -341,7 +362,7 @@ cells:
   make sure that laboratory testing provides a statistically
   equivalent impact on LTP.
 
-### **Enhancements**
+### Enhancements
 
 In the *main* worksheet described in Section 3, we made the following
 enhancements:
@@ -376,7 +397,7 @@ enhancements:
   worksheet. The green icon indicates that estimated report bandwidth
   is feasible based on current configuration.
 
-### **HeapWord Size estimate**
+### HeapWord Size Estimate
 
 A simple HeapWord size estimate calculation is added to the *main*
 worksheet, based on the following assumptions:
