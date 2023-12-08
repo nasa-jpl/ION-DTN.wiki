@@ -8,6 +8,7 @@
   - [[List of Papers]]
   - [[Contributing Code to ION]]
   - [[ION Watch Characters]]
+  - [[Using LTP Config Tool]]
 
 ### DTN Tutorials (Cloud Based)
 
