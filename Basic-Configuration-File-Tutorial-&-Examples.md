@@ -1,28 +1,51 @@
+# Basic Configuration File Tutorial
+
+- [Basic Configuration File Tutorial](#basic-configuration-file-tutorial)
+  - [Programs in ION](#programs-in-ion)
+  - [ION Logging](#ion-logging)
+  - [Starting the ION Daemon](#starting-the-ion-daemon)
+  - [The ION Configuration File](#the-ion-configuration-file)
+  - [The Licklider Transfer Protocol Configuration File](#the-licklider-transfer-protocol-configuration-file)
+  - [IPN Routing Configuration](#ipn-routing-configuration)
+  - [Testing Your Connection](#testing-your-connection)
+  - [Stopping the Daemon](#stopping-the-daemon)
+  - [More Advanced Usage](#more-advanced-usage)
+  - [Example Networks](#example-networks)
+    - [Single Node Loopback](#single-node-loopback)
+    - [Two-Node Ring](#two-node-ring)
+      - [FILE: host1.rc](#file-host1rc)
+    - [Three-Node Network](#three-node-network)
+      - [FILE: host1.rc](#file-host1rc-1)
+      - [FILE: host2.rc](#file-host2rc)
+      - [FILE: host3.rc](#file-host3rc)
+
+-------------------
 ## Programs in ION
 
 The following tools are available to you after ION is built:
 
-Daemon and Configuration:
+Daemon and Configuration
+- ionadmin is the administration and configuration interface for the local ION node contacts and manages shared memory resources used by ION.
+- ltpadmin is the administration and configuration interface for LTP operations on the local ION node.
+- bsspadmin is the administrative interface for operations of the Bundle Streaming Service Protocol on the local ion node.
+- bpadmin is the administrative interface for bundle protocol operations on the local ion node.
+- ipnadmin is the administration and configuration interface for the IPN addressing system and routing on the ION node. (ipn:)
+- dtn2admin is the administration and configuration interface for the DTN addressing system and routing on the ION node. (dtn://)
+- killm is a script which tears down the daemon and any running ducts on a single machine (use ionstop instead).
+- ionstart is a script which completely configures an ION node with the proper configuration file(s).
+- ionstop is a script which completely tears down the ION node.
+- ionscript is a script which aides in the creation and management of configuration files to be used with ionstart.
 
-* ionadmin is the administration and configuration interface for the local ION node contacts and manages shared memory resources used by ION.
-* ltpadmin is the administration and configuration interface for LTP operations on the local ION node.
-* bsspadmin is the administrative interface for operations of the Bundle Streaming Service Protocol on the local ion node.
-* bpadmin is the administrative interface for bundle protocol operations on the local ion node.
-* ipnadmin is the administration and configuration interface for the IPN addressing system and routing on the ION node. (ipn:)
-* dtn2admin is the administration and configuration interface for the DTN addressing system and routing on the ION node. (dtn://)
-* killm is a script which tears down the daemon and any running ducts on a single machine (use ionstop instead).
-* ionstart is a script which completely configures an ION node with the proper configuration file(s).
-* ionstop is a script which completely tears down the ION node.
-* ionscript is a script which aides in the creation and management of configuration files to be used with ionstart.
-* Simple Sending and Receiving:
-* bpsource and bpsink are for testing basic connectivity between endpoints. bpsink listens for and then displays messages sent by bpsource.
-* bpsendfile and bprecvfile are used to send files between ION nodes.
-* Testing and Benchmarking:
-* bpdriver benchmarks a connection by sending bundles in two modes: request-response and streaming.
-* bpecho issues responses to bpdriver in request-response mode.
-* bpcounter acts as receiver for streaming mode, outputting markers on receipt of data from bpdriver and computing throughput metrics.
+Simple Sending and Receiving
+  - bpsource and bpsink are for testing basic connectivity between endpoints. bpsink listens for and then displays messages sent by bpsource.
+  - bpsendfile and bprecvfile are used to send files between ION nodes.
 
-## Logging
+Testing and Benchmarking
+  - bpdriver benchmarks a connection by sending bundles in two modes: request-response and streaming.
+  - bpecho issues responses to bpdriver in request-response mode.
+  - bpcounter acts as receiver for streaming mode, outputting markers on receipt of data from bpdriver and computing throughput metrics.
+
+## ION Logging
 
 It is important to note that, by default, the administrative programs will all trigger the creation of a log file called ion.log in the directory where the program is called. This means that write-access in your current working directory is required. The log file itself will contain the expected log information from administrative daemons, but it will also contain error reports from simple applications such as bpsink. This is important to note since the BP applications may not be reporting all error information to stdout or stderr.
 

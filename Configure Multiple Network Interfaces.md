@@ -1,5 +1,15 @@
 # Configure ION for Multiple Network Interfaces
 
+- [Configure ION for Multiple Network Interfaces](#configure-ion-for-multiple-network-interfaces)
+  - [Induct and Outduct Relationship](#induct-and-outduct-relationship)
+  - [ION Configurations](#ion-configurations)
+    - [LTP/TCP Example](#ltptcp-example)
+  - [LTP/STCP](#ltpstcp)
+  - [TCP and STCP across multiple networks](#tcp-and-stcp-across-multiple-networks)
+  - [LTP over multiple networks](#ltp-over-multiple-networks)
+  - [Use of Contact Graph](#use-of-contact-graph)
+  - [Use of `exit` command](#use-of-exit-command)
+
 Lab testing of ION-based DTN network often uses only a single network. However, during deployment or operational testing, ION network must operate over multiple networks. To clarify how to configure ION, we consider the following hypothetical network configuration.
 
 The basic topology is illustrated here:
@@ -41,7 +51,7 @@ When there are multiple neighbors using the same convergence layer protocol, onl
 
 If neighbors using the same protocol are all within the same network, then the induct is associated with the IP address of the ION node on that particular network.
 
-If the neighbors using the same protocol are from multiple networks, then the induct will need to be associated with INADDR_ANY, 0.0.0.0:port defined for protocols such as TCP, UDP, and STCP. 
+If the neighbors using the same protocol are from multiple networks, then the induct will need to be associated with INADDR_ANY, 0.0.0.0:port defined for protocols such as TCP, UDP, and STCP.
 
 For LTP, however, multiple inducts can be defined for each network using the IP address of each network separately, and the induct for a network is called `seat` (see manual page for ltprc).
 
@@ -75,7 +85,7 @@ a protocol tcp
 
 a induct tcp 192.168.200.24:4556 tcpcli
 
-a outduct tcp 192.168.200.24:4556 tcpclo
+a outduct tcp 192.168.200.23:4556 tcpclo
 
 a plan ipn:23.0
 
@@ -113,7 +123,7 @@ s
 
 For ltp, a single induct is specified for the 192.168.100.0/24 subnet using the `a seat` (add seat) command. The older syntax is `s 'udplsi 192.168.100.23:1113'`, which works only for the case of a single network and port combination. However, when extending LTP to multiple seats (inducts) when there are multiple networks __or when there are multiple ports__, the `seat` command offers the flexibility to support more complex configurations.
 
-## LTP/STCP 
+## LTP/STCP
 
 The syntax for LTP/STCP is identical, except replacing `tcp` with `stcp`, `tcpcli` and `tcpclo` with `stcpcli` and `stcpclo` in the configuration files.
 
