@@ -1,6 +1,6 @@
 ## ION-DTN
 
-- [[Home]]
+- [[Introduction to ION]]
   - [[ION Quick Start Guide]]
   - [[Basic Configuration File Tutorial & Examples]]
   - [[ION Config File Templates]]
