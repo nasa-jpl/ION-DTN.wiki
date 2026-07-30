@@ -11,7 +11,9 @@ Might need more columns in some of these
 
 | Name | Description | ION version |
 | --- | --- | --- |
-| [bpsh][ion-dtn-contrib] | An SSH-like remote shell that runs commands on a remote node over BPv7, in the spirit of `ssh` but built for store-and-forward DTN links. | 4.1.4 |
+| [bpsh][ion-dtn-contrib/bpsh] | An SSH-like remote shell that runs commands on a remote node over BPv7, in the spirit of `ssh` but built for store-and-forward DTN links. | 4.1.4 |
+| [bpcmd][ion-dtn-contrib/bpcmd] | An `inetd`-style daemon that treats each delivered bundle payload as a command line, runs it if a whitelist permits, and returns its standard output to the sender. | 4.1.4 |
+
 
 ## Data transfer
 
@@ -37,12 +39,24 @@ Might need more columns in some of these
 
 ## Convergence Layer Adapters
 
+### Mail (SMTP/POP3)
+
+| Source | ION version |
+| --- | --- |
+| [ION-DTN-CONTRIB/mail] | 4.1.4 |
+
 ### MQTT
 
 | Source | ION version |
 | --- | --- |
 | [ION-DTN-CONTRIB/mqtt] | 4.1.4 |
 | [samograsic][ion-mqttcla] | ? |
+
+### MySQL / MariaDB
+
+| Source | ION version |
+| --- | --- |
+| [ION-DTN-CONTRIB/mysql] | 4.1.4 |
 
 ### QUIC
 
@@ -56,7 +70,11 @@ Might need more columns in some of these
 [ion-config-tool]: https://github.com/nasa-jpl/ion-config-tool
 [ion-net-model]: https://github.com/nasa-jpl/ion-network-model
 [ion-dtn-contrib]: https://github.com/zebastian/ION-DTN-CONTRIB
+[ion-dtn-contrib/bpcmd]: https://github.com/zebastian/ION-DTN-CONTRIB/tree/master/APP/bpcmd
+[ion-dtn-contrib/bpsh]: https://github.com/zebastian/ION-DTN-CONTRIB/tree/master/APP/bpsh
+[ion-dtn-contrib/mail]: https://github.com/zebastian/ION-DTN-CONTRIB/tree/master/CLA/mail
 [ion-dtn-contrib/mqtt]: https://github.com/zebastian/ION-DTN-CONTRIB/tree/master/CLA/mqtt
 [ion-dtn-contrib/quic]: https://github.com/zebastian/ION-DTN-CONTRIB/tree/master/CLA/quic
+[ion-dtn-contrib/mysql]: https://github.com/zebastian/ION-DTN-CONTRIB/tree/master/CLA/mysql
 [ion-mqttcla]: https://github.com/samograsic/ion-mqttcla
 [spacezilla]: https://github.com/Cal-State-LA-Capstone/SpaceZilla-DTN-OVER-CFDP
