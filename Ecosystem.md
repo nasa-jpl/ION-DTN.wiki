@@ -41,28 +41,34 @@ Might need more columns in some of these
 
 ### Mail (SMTP/POP3)
 
-| Source | ION version |
-| --- | --- |
-| [ION-DTN-CONTRIB/mail] | 4.1.4 |
+| Name | Description | ION version |
+| --- | --- | --- |
+| [ION-DTN-CONTRIB/mail] | A Bundle Protocol v7 convergence layer adapter pair that carries bundles as email: bundles are sent with SMTP and received by polling a POP3 mailbox. This enables store-and-forward delivery over ordinary mail infrastructure, including intermittently-connected mailboxes. The design follows IBR-DTN's e-mail convergence layer, adapted to ION and BPv7. mailclo — output daemon (SMTP sender); mailcli — input daemon (POP3 poller) | 4.1.4 |
 
 ### MQTT
 
-| Source | ION version |
-| --- | --- |
-| [ION-DTN-CONTRIB/mqtt] | 4.1.4 |
-| [samograsic][ion-mqttcla] | ? |
+| Name | Description | ION version |
+| --- | --- | --- |
+| [ION-DTN-CONTRIB/mqtt] | A Bundle Protocol v7 convergence layer adapter pair that carries bundles over an MQTT broker, enabling direct or store-and-forward delivery through standard MQTT infrastructure. | 4.1.4 |
+| [samograsic][ion-mqttcla] | A fully functional MQTT-based Convergence Layer Adapter (CLA) for NASA/JPL's ION Delay-Tolerant Networking (DTN) implementation. This adapter enables DTN bundle transmission and reception over MQTT protocol. | ? |
 
 ### MySQL / MariaDB
 
-| Source | ION version |
-| --- | --- |
-| [ION-DTN-CONTRIB/mysql] | 4.1.4 |
+| Name | Description | ION version |
+| --- | --- | --- |
+| [ION-DTN-CONTRIB/mysql] | A Bundle Protocol v7 convergence layer adapter pair that uses a MySQL/MariaDB server as a shared bundle mailbox. Several ION nodes can point at one server; each node picks up only the bundles addressed to it, so a single pair of tables multiplexes many links. | 4.1.4 |
 
 ### QUIC
 
-| Source | ION version |
-| --- | --- |
-| [ION-DTN-CONTRIB/quic] | 4.1.4 |
+| Name | Description | ION version |
+| --- | --- | --- |
+| [ION-DTN-CONTRIB/quic] | A Bundle Protocol v7 convergence layer adapter that carries bundles over QUIC, implementing the QUICCL protocol of [draft-caini-dtn-quiccl](https://datatracker.ietf.org/doc/draft-caini-dtn-quiccl/) (QUICCLv1). Built on [ngtcp2](https://github.com/ngtcp2/ngtcp2) with the GnuTLS crypto backend. | 4.1.4 |
+
+### TCPV4
+
+| Name | Description | ION version |
+| --- | --- | --- |
+| [ION-DTN-CONTRIB/tcpv4] | A Bundle Protocol v7 convergence layer adapter implementing TCPCL version 4, [RFC 9174](https://www.rfc-editor.org/rfc/rfc9174.html), over TLS 1.3 (GnuTLS or Mbed TLS). | 4.1.4 |
 
 <!-- Keep these sorted alphabetically -->
 [dtnc]: https://github.com/250MHz/dtnc
@@ -76,5 +82,6 @@ Might need more columns in some of these
 [ion-dtn-contrib/mqtt]: https://github.com/zebastian/ION-DTN-CONTRIB/tree/master/CLA/mqtt
 [ion-dtn-contrib/quic]: https://github.com/zebastian/ION-DTN-CONTRIB/tree/master/CLA/quic
 [ion-dtn-contrib/mysql]: https://github.com/zebastian/ION-DTN-CONTRIB/tree/master/CLA/mysql
+[ion-dtn-contrib/tcpv4]: https://github.com/zebastian/ION-DTN-CONTRIB/tree/master/CLA/tcpv4
 [ion-mqttcla]: https://github.com/samograsic/ion-mqttcla
 [spacezilla]: https://github.com/Cal-State-LA-Capstone/SpaceZilla-DTN-OVER-CFDP
