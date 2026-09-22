@@ -11,8 +11,8 @@ Might need more columns in some of these
 
 | Name | Description | ION version |
 | --- | --- | --- |
-| [bpsh][ion-dtn-contrib/bpsh] | An SSH-like remote shell that runs commands on a remote node over BPv7, in the spirit of `ssh` but built for store-and-forward DTN links. | 4.1.4 |
-| [bpcmd][ion-dtn-contrib/bpcmd] | An `inetd`-style daemon that treats each delivered bundle payload as a command line, runs it if a whitelist permits, and returns its standard output to the sender. | 4.1.4 |
+| [bpsh][ion-dtn-contrib/bpsh] | An SSH-like remote shell that runs commands on a remote node over BPv7, in the spirit of `ssh` but built for store-and-forward DTN links. | 4.0.0 - 4.2.0 |
+| [bpcmd][ion-dtn-contrib/bpcmd] | An `inetd`-style daemon that treats each delivered bundle payload as a command line, runs it if a whitelist permits, and returns its standard output to the sender. | 4.0.0 - 4.2.0 |
 
 
 ## Data transfer
@@ -43,32 +43,32 @@ Might need more columns in some of these
 
 | Name | Description | ION version |
 | --- | --- | --- |
-| [ION-DTN-CONTRIB/mail] | A Bundle Protocol v7 convergence layer adapter pair that carries bundles as email: bundles are sent with SMTP and received by polling a POP3 mailbox. This enables store-and-forward delivery over ordinary mail infrastructure, including intermittently-connected mailboxes. The design follows IBR-DTN's e-mail convergence layer, adapted to ION and BPv7. mailclo — output daemon (SMTP sender); mailcli — input daemon (POP3 poller) | 4.1.4 |
+| [ION-DTN-CONTRIB/mail] | A Bundle Protocol v7 convergence layer adapter pair that carries bundles as email: bundles are sent with SMTP and received by polling a POP3 mailbox. This enables store-and-forward delivery over ordinary mail infrastructure, including intermittently-connected mailboxes. The design follows IBR-DTN's e-mail convergence layer, adapted to ION and BPv7. mailclo — output daemon (SMTP sender); mailcli — input daemon (POP3 poller) | 4.0.0 - 4.2.0 |
 
 ### MQTT
 
 | Name | Description | ION version |
 | --- | --- | --- |
-| [ION-DTN-CONTRIB/mqtt] | A Bundle Protocol v7 convergence layer adapter pair that carries bundles over an MQTT broker, enabling direct or store-and-forward delivery through standard MQTT infrastructure. | 4.1.4 |
+| [ION-DTN-CONTRIB/mqtt] | A Bundle Protocol v7 convergence layer adapter pair that carries bundles over an MQTT broker, enabling direct or store-and-forward delivery through standard MQTT infrastructure. | 4.0.0 - 4.2.0 |
 | [samograsic][ion-mqttcla] | A fully functional MQTT-based Convergence Layer Adapter (CLA) for NASA/JPL's ION Delay-Tolerant Networking (DTN) implementation. This adapter enables DTN bundle transmission and reception over MQTT protocol. | ? |
 
 ### MySQL / MariaDB
 
 | Name | Description | ION version |
 | --- | --- | --- |
-| [ION-DTN-CONTRIB/mysql] | A Bundle Protocol v7 convergence layer adapter pair that uses a MySQL/MariaDB server as a shared bundle mailbox. Several ION nodes can point at one server; each node picks up only the bundles addressed to it, so a single pair of tables multiplexes many links. | 4.1.4 |
+| [ION-DTN-CONTRIB/mysql] | A Bundle Protocol v7 convergence layer adapter pair that uses a MySQL/MariaDB server as a shared bundle mailbox. Several ION nodes can point at one server; each node picks up only the bundles addressed to it, so a single pair of tables multiplexes many links. | 4.0.0 - 4.2.0 |
 
 ### QUIC
 
 | Name | Description | ION version |
 | --- | --- | --- |
-| [ION-DTN-CONTRIB/quic] | A Bundle Protocol v7 convergence layer adapter that carries bundles over QUIC, implementing the QUICCL protocol of [draft-caini-dtn-quiccl](https://datatracker.ietf.org/doc/draft-caini-dtn-quiccl/) (QUICCLv1). Built on [ngtcp2](https://github.com/ngtcp2/ngtcp2) with the GnuTLS crypto backend. | 4.1.4 |
+| [ION-DTN-CONTRIB/quic] | A Bundle Protocol v7 convergence layer adapter that carries bundles over QUIC, implementing the QUICCL protocol of [draft-caini-dtn-quiccl](https://datatracker.ietf.org/doc/draft-caini-dtn-quiccl/) (QUICCLv1). Built on [ngtcp2](https://github.com/ngtcp2/ngtcp2) with the GnuTLS crypto backend. | 4.0.0 - 4.2.0 |
 
 ### TCPV4
 
 | Name | Description | ION version |
 | --- | --- | --- |
-| [ION-DTN-CONTRIB/tcpv4] | A Bundle Protocol v7 convergence layer adapter implementing TCPCL version 4, [RFC 9174](https://www.rfc-editor.org/rfc/rfc9174.html), over TLS 1.3 (GnuTLS or Mbed TLS). | 4.1.4 |
+| [ION-DTN-CONTRIB/tcpv4] | A Bundle Protocol v7 convergence layer adapter implementing TCPCL version 4, [RFC 9174](https://www.rfc-editor.org/rfc/rfc9174.html), over TLS 1.3 (GnuTLS or Mbed TLS). | 4.0.0 - 4.2.0 |
 
 <!-- Keep these sorted alphabetically -->
 [dtnc]: https://github.com/250MHz/dtnc
